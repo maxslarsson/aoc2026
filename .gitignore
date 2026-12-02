@@ -79,8 +79,9 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,linux,windows
 
-# Advent of Code asks that puzzle inputs not be published.
-inputs/
+# Advent of Code asks that puzzle inputs and text not be published.
+inputs/*
+!inputs/.gitkeep
 
 # Lake build output and fetched packages.
 .lake/
