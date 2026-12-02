@@ -51,7 +51,10 @@
         {
           default = pkgs.mkShell {
             inputsFrom = days;
-            packages = [ lakeWrapper ];
+            packages = [
+              lakeWrapper
+              pkgs.aoc-cli
+            ];
           };
         }
       );
