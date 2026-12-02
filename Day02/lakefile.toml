@@ -1,0 +1,6 @@
+name = "day02"
+defaultTargets = ["day02"]
+
+[[lean_exe]]
+name = "day02"
+root = "Main"
