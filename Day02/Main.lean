@@ -49,6 +49,16 @@ def walk (s : State) (total : Nat) : List State → Nat
   | [] => total
   | e :: rest => walk e (total + s.distanceToWaypoint e) rest
 
+theorem walk_lands (s : State) (total : Nat) (ws : List State) :
+  (s.ctorIdx + walk s total ws) % State.len = (total + (ws.getLastD s).ctorIdx) % State.len := by
+  induction ws generalizing s total with
+  | nil => simp only [walk, Nat.add_comm, List.getLastD_nil]
+  | cons e rest ih =>
+    have tail := ih e (total + s.distanceToWaypoint e)
+    have step := State.distance_lands s e
+    simp only [walk, State.len, List.getLastD_cons] at *
+    omega
+
 theorem walk_bounds (s : State) (total : Nat) (ws : List State) :
   let d := walk s total ws
   total + ws.length ≤ d ∧ d ≤ total + ws.length * State.len := by
@@ -57,7 +67,7 @@ theorem walk_bounds (s : State) (total : Nat) (ws : List State) :
   | cons e rest ih =>
     have tail := ih e (total + s.distanceToWaypoint e)
     have step := State.distance_bounds s e
-    simp [walk, State.len] at *
+    simp only [walk, State.len, List.length_cons] at *
     omega
 
 def part1 (waypoints : List State) : Nat :=
@@ -67,7 +77,7 @@ theorem part1_bounds (ws : List State) :
   let total := part1 ws
   ws.length ≤ total ∧ total ≤ ws.length * State.len := by
   have h := walk_bounds State.start 0 ws
-  simp [part1] at *
+  simp only [part1] at *
   omega
 
 #guard part1 (parse "obbvb") == 16
@@ -94,7 +104,7 @@ theorem part2_bounds (ws : List State) :
   let total := part2 ws
   ws.length ≤ total ∧ total ≤ ws.length * State.len := by
   have h := part1_bounds (reorder ws)
-  simp [part2, reorder_length] at *
+  simp only [part2, reorder_length] at *
   omega
 
 def main (args : List String) : IO Unit := do
