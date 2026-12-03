@@ -69,6 +69,6 @@
         };
       });
 
-      formatter = forEachSupportedSystem (pkgs: pkgs.nixfmt-tree);
+      formatter = forEachSupportedSystem (pkgs: pkgs.callPackage ./nix/treefmt.nix { });
     };
 }
